@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Nectarine logo: a sliced nectarine with a keyhole for a pit</title>
+  <defs>
+    <linearGradient id="skin" x1="0.1" y1="0.1" x2="0.9" y2="0.95">
+      <stop offset="0" stop-color="#ff8a3d"/>
+      <stop offset="0.45" stop-color="#e8413c"/>
+      <stop offset="1" stop-color="#a81e3f"/>
+    </linearGradient>
+    <radialGradient id="flesh" cx="0.5" cy="0.52" r="0.55">
+      <stop offset="0.3" stop-color="#ff9a3c"/>
+      <stop offset="0.62" stop-color="#ffc04d"/>
+      <stop offset="1" stop-color="#ffdc7a"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f8f4e"/>
+      <stop offset="1" stop-color="#7ccb5a"/>
+    </linearGradient>
+  </defs>
+  <!-- stem and leaf -->
+  <path d="M256 122C252 92 256 66 272 42" fill="none" stroke="#7a4a2b" stroke-width="16" stroke-linecap="round"/>
+  <path d="M268 92C290 34 356 14 424 34C404 98 336 128 268 92Z" fill="url(#leaf)"/>
+  <path d="M284 88C322 80 360 64 394 46" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6" stroke-linecap="round"/>
+  <!-- fruit: skin, then cut face -->
+  <path d="M256 118C214 82 60 92 60 284C60 412 158 488 256 488S452 412 452 284C452 92 298 82 256 118Z" fill="url(#skin)"/>
+  <path d="M256 148C220 116 90 124 90 284C90 392 172 458 256 458S422 392 422 284C422 124 292 116 256 148Z" fill="url(#flesh)"/>
+  <!-- red fibres around the pit -->
+  <g stroke="#e8413c" stroke-width="9" stroke-linecap="round" stroke-opacity=".6">
+    <path d="M256 184V164M256 418V436M158 292H136M354 292H376M187 215L172 199M325 215L340 199M187 371L172 387M325 371L340 387"/>
+  </g>
+  <!-- pit with keyhole -->
+  <path d="M256 194C314 194 338 244 338 292C338 346 302 402 256 408C210 402 174 346 174 292C174 244 198 194 256 194Z" fill="#8e2436"/>
+  <path d="M256 236A34 34 0 0 1 274 299L286 354H226L238 299A34 34 0 0 1 256 236Z" fill="#2b0d18"/>
+</svg>

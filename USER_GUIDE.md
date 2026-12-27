@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/logo.svg" width="110" alt="Nectarine logo">
+</p>
+
 # Nectarine user guide
 
 Nectarine is a decoy for your network. It pretends to be ordinary servers (a web
