@@ -1,0 +1,20 @@
+# Build output
+/nectarine
+
+# Captured logs, which hold passwords
+/logs/
+/nectarine-logs/
+/nectarine-evidence/
+*.log
+*.log.*
+
+# Certificates, keys and local settings
+/certs/
+/data/
+*.pem
+*.key
+.env
+docker-compose.override.yml
+
+/licenses-check/
+.DS_Store

@@ -1,0 +1,7 @@
+*
+!go.mod
+!go.sum
+!*.go
+!LICENSE
+!THIRD_PARTY_LICENSES
+*_test.go

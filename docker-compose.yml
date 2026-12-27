@@ -1,0 +1,105 @@
+# Nothing is enabled by default: the daemon starts and waits.
+# To enable a protocol, set ENABLE_<NAME> to "true" AND publish its port below.
+services:
+  nectarine:
+    build:
+      context: .
+      target: scratch # or: busybox, alpine
+    image: nectarine:scratch
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "5" }
+    volumes:
+      - data:/data # TLS certificates and SSH host key
+      - logs:/logs # log files, kept when the container is recreated
+
+    environment:
+      SERVER_NAME: srv01.example.com # hostname shown in banners and certificates
+
+      # selfsigned, letsencrypt or file. See the README before using letsencrypt.
+      TLS_MODE: selfsigned
+      # LETSENCRYPT_EMAIL: you@example.com
+
+      LOG_FILE: /logs/nectarine.log
+      LOG_MAX_SIZE_MB: "10" # start a new file at this size
+      LOG_MAX_FILES: "10" # files to keep, including the current one
+
+      # Also send every log line to a syslog server: udp://, tcp:// or tls://
+      # SYSLOG_ADDRESS: udp://192.0.2.10:514
+      # SYSLOG_FACILITY: local0
+
+      ENABLE_HTTP: "false"
+      ENABLE_HTTPS: "false"
+      ENABLE_SSH: "false"
+      ENABLE_SFTP: "false"
+      ENABLE_FTP: "false"
+      ENABLE_FTPS: "false"
+      ENABLE_TELNET: "false"
+      ENABLE_SMTP: "false"
+      ENABLE_SMTPS: "false"
+      ENABLE_POP3: "false"
+      ENABLE_POP3S: "false"
+      ENABLE_IMAP: "false"
+      ENABLE_IMAPS: "false"
+      ENABLE_FINGER: "false"
+      ENABLE_IRC: "false"
+      ENABLE_IRCS: "false"
+      ENABLE_LDAP: "false"
+      ENABLE_LDAPS: "false"
+      ENABLE_SIP: "false" # also logs SDP offers
+      ENABLE_SIPS: "false"
+      ENABLE_RTSP: "false"
+      ENABLE_MYSQL: "false"
+      ENABLE_POSTGRES: "false"
+      ENABLE_REDIS: "false"
+      ENABLE_VNC: "false"
+      ENABLE_TCPLOG: "false" # accept, log and close; no fake service
+      ENABLE_UDPLOG: "false" # log only
+
+      # Every protocol also takes <NAME>_PORT (comma-separated) and most take
+      # <NAME>_BANNER, for example:
+      # HTTP_PORT: "80,8080"
+      # HTTP_BANNER: nginx/1.24.0 (Ubuntu)
+
+    # Uncomment what you enabled, as "host:container".
+    # ports:
+    #   - "80:80"       # http
+    #   - "443:443"     # https
+    #   - "22:22"       # ssh (move your real sshd to another port first)
+    #   - "2222:2222"   # sftp
+    #   - "21:21"       # ftp
+    #   - "990:990"     # ftps
+    #   - "23:23"       # telnet
+    #   - "25:25"       # smtp
+    #   - "587:587"     # smtp submission
+    #   - "465:465"     # smtps
+    #   - "110:110"     # pop3
+    #   - "995:995"     # pop3s
+    #   - "143:143"     # imap
+    #   - "993:993"     # imaps
+    #   - "79:79"       # finger
+    #   - "6667:6667"   # irc
+    #   - "6697:6697"   # ircs
+    #   - "389:389"     # ldap
+    #   - "636:636"     # ldaps
+    #   - "5060:5060/tcp" # sip
+    #   - "5060:5060/udp" # sip
+    #   - "5061:5061"   # sips
+    #   - "554:554"     # rtsp
+    #   - "3306:3306"   # mysql
+    #   - "5432:5432"   # postgres
+    #   - "6379:6379"   # redis
+    #   - "5900:5900"   # vnc
+    #   - "445:445"     # tcplog (default 135,139,445,1433,3389)
+    #   - "3389:3389"   # tcplog
+    #   - "161:161/udp" # udplog (default 69,123,161,1900)
+
+volumes:
+  data:
+  logs:
