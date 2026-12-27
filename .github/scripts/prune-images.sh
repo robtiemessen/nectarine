@@ -13,9 +13,10 @@ api="/users/${path%%/*}/packages/container/${path#*/}/versions"
 
 keep=$(mktemp)
 for tag in "$@"; do
-  docker buildx imagetools inspect "$image:$tag" --format '{{.Manifest.Digest}}' >>"$keep"
+  docker buildx imagetools inspect "$image:$tag" --format '{{println .Manifest.Digest}}' >>"$keep"
   docker buildx imagetools inspect "$image:$tag" --raw | jq -er '.manifests[].digest' >>"$keep"
 done
+sed -i '/^$/d' "$keep"
 if grep -vqE '^sha256:[0-9a-f]{64}$' "$keep"; then
   echo "unexpected digest, deleting nothing"
   cat "$keep"
