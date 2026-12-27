@@ -18,8 +18,10 @@ New here? Follow the [user guide](USER_GUIDE.md).
 
 ## Start
 
+Download [docker-compose.yml](docker-compose.yml) and run:
+
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
 
 Nothing is enabled by default, so the daemon only waits. To enable a protocol,
@@ -36,11 +38,16 @@ docker compose logs -f
 
 ## Images
 
-| Target | Base | Choose it for |
+Ready-made for amd64 and arm64 at `ghcr.io/robtiemessen/nectarine`:
+
+| Tag | Base | Choose it for |
 |---|---|---|
-| `scratch` (default) | none | smallest, nothing to exploit |
+| `latest`, `scratch` | none | smallest, nothing to exploit |
 | `busybox` | `busybox:1.38-musl` | a small shell for debugging |
 | `alpine` | `alpine:3.25` | a shell and `apk` |
+
+Every change to `main` is tested and replaces these images. Older versions are
+deleted, so pin a tag, not a digest. To build one yourself:
 
 ```bash
 docker build --target busybox -t nectarine:busybox .

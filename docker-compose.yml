@@ -2,10 +2,9 @@
 # To enable a protocol, set ENABLE_<NAME> to "true" AND publish its port below.
 services:
   nectarine:
-    build:
-      context: .
-      target: scratch # or: busybox, alpine
-    image: nectarine:scratch
+    image: ghcr.io/robtiemessen/nectarine:latest # or: busybox, alpine
+    # To build it yourself, replace the line above with:
+    # build: { context: ., target: scratch }
     restart: unless-stopped
     read_only: true
     cap_drop: [ALL]

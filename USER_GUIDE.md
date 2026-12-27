@@ -34,7 +34,7 @@ a scan you know about or something you should look into.
 
 This example imitates a web server.
 
-1. Open `docker-compose.yml` and set the name your decoy should go by:
+1. Download [docker-compose.yml](docker-compose.yml), open it and set the name your decoy should go by:
 
    ```yaml
    SERVER_NAME: files01.example.com
@@ -53,10 +53,10 @@ This example imitates a web server.
      - "80:80"
    ```
 
-4. Start it from the project folder:
+4. Start it from the folder that holds `docker-compose.yml`:
 
    ```bash
-   docker compose up -d --build
+   docker compose up -d
    ```
 
 5. From **another computer**, open `http://<address of the machine>/`. You should
@@ -286,10 +286,10 @@ On a decoy facing the internet, constant scanning is normal and rarely aimed at 
 
 ## Update, stop and remove
 
-After updating the project files, rebuild:
+Download the newest image and restart with it:
 
 ```bash
-docker compose build --pull
+docker compose pull
 ```
 
 ```bash
@@ -345,6 +345,6 @@ so check the address, port and firewall, or try `tcp://`. Inside the container,
 **The container stops with a `LOG_FILE` error.** It cannot write to `/logs`. If you
 use a folder of your own, make it writable as shown under [Log files](#log-files).
 
-**You need a shell inside the container.** The default image has none. Change
-`target: scratch` to `busybox` in `docker-compose.yml`, change the image name to
-match, and rebuild.
+**You need a shell inside the container.** The default image has none. In
+`docker-compose.yml`, change `nectarine:latest` to `nectarine:busybox`, then run
+`docker compose up -d`.
