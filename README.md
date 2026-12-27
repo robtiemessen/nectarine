@@ -1,10 +1,6 @@
-<p align="center">
-  <img src="assets/logo.svg" width="180" alt="Nectarine logo: a sliced nectarine with a keyhole for a pit">
-</p>
-
+<p align="center"><img src="assets/logo.svg" width="160" alt="Nectarine logo"></p>
 <h1 align="center">Nectarine</h1>
-
-<p align="center"><em>Looks sweet. Stays locked.</em></p>
+<p align="center">Looks sweet. Stays locked.</p>
 
 A tiny honeypot container. It poses as common network services, refuses every
 request, and logs who connected and what they tried as JSON lines, to stdout, a log
